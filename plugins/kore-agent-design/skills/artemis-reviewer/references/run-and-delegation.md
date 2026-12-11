@@ -6,7 +6,11 @@ The coordinator owns one run plan and ledger. Defaults come from [baseline-slas.
 
 Create scenario IDs with expected outcomes and design/checklist links, including passing controls. Explain the short plan to the user and proceed under existing authority; ask only where target, test inputs or effects remain unapproved. Unknown fields do not prevent independent offline work.
 
-Use at most one experience worker and one performance worker. Give each:
+For each reviewer, draft independent cases from the design, definition, failure paths and existing evidence before comparing them with any optional supplied plan. Record the distinct risk or expected outcome behind each. Then read the supplied cases, preserve their IDs, expected outcomes and approved profile references, and map overlaps. A renamed or lightly varied supplied case still counts as supplied. Record one disposition for every supplied ID, including duplicates, out-of-scope and unexecuted cases with reasons.
+
+Allocate up to 20 distinct scenarios per reviewer. For a full review, design 10 distinct independent cases per reviewer and select at most 10 from supplied plans. For a narrower scope with fewer meaningful independent cases, record the reason and keep those slots reserved. When fewer than 10 supplied cases are useful, the remaining slots may support further independent cases. With no plan, all cases may be independent. These are ceilings, not execution targets. Include independent coverage early so a deadline cannot leave only happy paths tested. Record displaced cases. Each role has its own allocation even when one agent executes the roles sequentially.
+
+Assign at most one worker per scoped category. Give each:
 
 - The public Reviewer entrypoint, its specialist reference, investigation/finding contracts and frozen context revision.
 - Exact read-only design/source/evidence paths and the source identity, known exclusions and intended channels.
@@ -16,9 +20,11 @@ Use at most one experience worker and one performance worker. Give each:
 
 Do not give a benchmark worker held-out expected findings or a diagnosis to reproduce. For repair verification, the finding and expected behavior are necessary inputs; keep Developer's claimed success distinct from reviewer evidence.
 
-Only the coordinator updates the ledger and canonical results; workers return their own attempt logs. Preallocate disjoint session/attempt ranges so concurrent workers cannot each spend the total allowance. Example: of 10 conversations, reserve one setup attempt, four performance attempts and five experience attempts. Count setup failures and retries. If setup needs another attempt, subtract it before dispatch. Reallocate only known unspent capacity after reconciling the worker log. An unresponsive worker's reserved attempts remain unavailable until its state is known.
+Only the coordinator updates the ledger. Experience and Performance can each use at most 20 live conversation attempts within the shared deadline (40 combined by default). Architecture & Implementation uses its scenario slots for static checks and receives zero live attempts. Additional workers, handoffs and resumptions cannot create extra slots. Honor any tighter authorized run-wide cap across all owners.
 
-The ledger records run ID, context/snapshot, execution start/deadline, limits, reservations and attempts: attempt/scenario/session/owner, start/end, user turn count, status, effects, evidence links and stop reason. Count each submitted user input as one user turn, with its response/tool activity. Ambiguous submissions count as consumed until reconciled; don't retry unknown consequential outcomes blindly.
+Assign the setup conversation to one live reviewer and give it a scenario ID and origin before starting. Charge every attempt, including failed setups and retries, once to its owner. Cap supplied-plan attempts as well as distinct supplied cases at 10 per reviewer. An independent retry consumes an attempt without increasing distinct independent coverage. Reuse shared session evidence across categories without double charging or counting a case twice toward independent coverage. Keep disjoint reservations and reconcile ambiguous or outstanding attempts before reassignment.
+
+The ledger records run ID, context/snapshot, execution start/deadline, limits, reservations and attempts: attempt/scenario/session/owner, origin (supplied or independent), supplied IDs if applicable, start/end, user turn count, status, effects, evidence links and stop reason. Count each submitted user input as one user turn, with its response/tool activity. Ambiguous submissions count as consumed until reconciled; don't retry unknown consequential outcomes blindly.
 
 ## Sessions and timing
 
@@ -26,7 +32,7 @@ Each worker verifies its own tool connection to the confirmed target when tool s
 
 Use isolated test identities, records and sessions. Serialize tests sharing state and latency runs that concurrency would distort; analysis of saved evidence may run concurrently. Do not inject failures into an unapproved service or create load tests from a diagnostic allowance. Workers cannot mutate project source, invoke Developer, deploy, share reports or spawn further workers.
 
-Start the execution clock at the first live setup/test attempt, including response waits. The deadline is elapsed wall time, not the sum of worker durations. A paused/interrupted running budget does not restart on resume. Before each input check conversation count, that conversation's turn count and deadline; stop at the first limit. Bound tool waits to the remaining time where supported. At expiry, dispatch no further input, end/cancel supported outstanding test work safely and record any unavoidable overrun. A timed-out or abandoned attempt remains in the ledger.
+Start the execution clock at the first live setup/test attempt, including response waits. The deadline is elapsed wall time, not the sum of worker durations. A paused/interrupted running budget does not restart on resume. Before each input check owner and origin allowances, any run-wide cap, that conversation's turn count and deadline; stop at the first limit. Bound tool waits to the remaining time where supported. At expiry, dispatch no further input, end/cancel supported outstanding test work safely and record any unavoidable overrun. A timed-out or abandoned attempt remains in the ledger.
 
 When a setup defect prevents meaningful testing, report it and continue source/evidence analysis. Tests may adapt within the remaining allowance to distinguish causes; record the reason, new scenario and displaced coverage. Exhaustion ends testing, not reporting. Never create a fresh run just to bypass the cap.
 
@@ -34,4 +40,4 @@ When a setup defect prevents meaningful testing, report it and continue source/e
 
 Wait for the specialists' saved artifacts, inspect claims against source/evidence and reconcile overlapping findings. Preserve differing confidence or contrary evidence. The coordinator also reviews design-to-component coverage and shared architecture/routing/security boundaries; specialists do not certify each other's conclusions.
 
-For a substantial combined review, use both specialists when available. With only one worker slot, execute them sequentially. When subagents are unavailable or the task is too small for meaningful delegation, perform both roles sequentially, label that limitation and never claim independent specialist validation. Worker failure should lead to a bounded retry/reassignment within remaining limits or partial coverage, not fabricated completion.
+For a substantial combined review, use all three specialists when available. With only one worker slot, execute them sequentially. When subagents are unavailable or the task is too small for meaningful delegation, perform the scoped roles sequentially, label that limitation and never claim independent specialist validation. Worker failure should lead to a bounded retry/reassignment within remaining limits or partial coverage, not fabricated completion.
