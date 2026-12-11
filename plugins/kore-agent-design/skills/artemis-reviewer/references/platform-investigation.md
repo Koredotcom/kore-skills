@@ -1,6 +1,6 @@
 # Platform and runtime investigation
 
-Use this shared method when performance or experience evidence has multiple plausible explanations. It is part of both specialist assignments, not an automatic third worker. The coordinator retains the test budget, shared state, and repair authority defined in [run-and-delegation.md](run-and-delegation.md).
+Use this shared method when experience, performance or architecture evidence has multiple plausible explanations. Architecture & Implementation contributes source and documentation evidence. The live reviewers own authorized conversation probes. The coordinator retains the test budget, shared state, and repair authority defined in [run-and-delegation.md](run-and-delegation.md).
 
 ## Keep observation separate from attribution
 

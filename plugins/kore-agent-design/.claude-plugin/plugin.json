@@ -1,8 +1,8 @@
 {
   "name": "kore-agent-design",
   "displayName": "Artemis",
-  "version": "0.9.0",
-  "description": "Design, build and review Kore.ai agents with traceable experience and performance evidence.",
+  "version": "0.10.0",
+  "description": "Design, build and review Kore.ai agents with traceable experience, performance and architecture findings.",
   "author": {
     "name": "Kore.ai"
   },

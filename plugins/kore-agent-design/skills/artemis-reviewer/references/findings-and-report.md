@@ -4,11 +4,11 @@ One canonical results package belongs to each run. Preserve specialist notes and
 
 ## Evidence and findings
 
-Record scenario coverage as `scenario_id | requirement/check | expected | actual | status | snapshot | session/turn | evidence | finding IDs`. Status is Pass / Gap / Blocked / Not tested. A setup failure is Blocked; an executed behavioral failure is Gap. Omitted audio/rendering checks are Not tested. A passing refusal or workaround does not prove the entire business journey passed.
+Record scenario coverage as `scenario_id | owner/category | origin | supplied IDs | requirement/check | expected | actual | status | snapshot | session/turn | evidence | finding IDs`. Status is Pass / Gap / Blocked / Not tested. A setup failure is Blocked; an executed behavioral failure is Gap. Omitted audio/rendering checks are Not tested. A passing refusal or workaround does not prove the entire business journey passed.
 
 Every finding in `findings.json` has:
 
-- `id`, `title`, `priority` (High / Medium / Low), `pillars` (experience, performance, architecture as applicable), affected requirement/check/scenario IDs, and concrete user impact.
+- `id`, `title`, `primary_pillar` (experience / performance / architecture), `priority` (High / Medium / Low), `pillars` (experience, performance, architecture as applicable), affected requirement/check/scenario IDs, and concrete user impact.
 - `snapshot_id`, expected/actual behavior, evidence links with session/turn and trace/source locations where available; missing links are explicit evidence gaps.
 - `cause`, `confidence` (Confirmed / Suspected / Unknown), `boundary` (project / platform / provider / tooling / documentation / unknown), alternative explanations and contrary evidence.
 - `recommendation`, expected benefit/tradeoffs, `verification` including passing regression controls, and `status` (Open / Repair proposed / Changed awaiting verification / Verified / Still failing / Deferred).
@@ -17,7 +17,9 @@ Use stable run-scoped finding IDs such as `RUN-001-F01`; retain original IDs thr
 
 Suggested JSON envelope: `schema_version`, `run_id`, `snapshot_id`, `mode`, `coverage`, `findings`, `limitations`, `specialist_artifacts`. This is a small interchange contract, not a proof verifier. Keep contextual text and evidence paths relative to the review workspace where possible; never include secrets in handoffs.
 
-`report.md` leads with outcome and highest-impact findings, followed by scoped coverage, experience/performance summaries, prioritized repairs/investigations and limits. Link evidence and full findings rather than repeating transcripts. A clean static report cannot certify live behavior; a handful of live examples cannot certify production SLAs. Record sample size and unavailable channel/backend evidence.
+Open `report.md` with the outcome and highest-impact finding IDs. Follow with three category sections in this order: **Experience**, **Performance**, **Architecture & Implementation**. Within each, list findings by **High**, **Medium**, **Low** priority. Each item gives its ID, priority, user impact, evidence type (static warning or observed behavior), cause confidence and next action. For an empty category distinguish reviewed with no findings, partial coverage and out of scope. Assign one primary category per finding based on the main impact. Keep the same ID and cross-reference secondary categories. In `findings.json`, keep one canonical record per ID, include the primary category in `pillars`, and order records by primary category then priority. When reusing older findings that only have `pillars`, select a primary from those tags and preserve the ID.
+
+Conclude with coverage by reviewer and origin (planned, attempted, and outcomes), supplied case dispositions, recommended repairs and limits. Link evidence and full findings rather than repeating transcripts. A clean static report cannot certify live behavior; a handful of live examples cannot certify production SLAs. Record sample size and unavailable channel/backend evidence.
 
 ## Metric observations
 

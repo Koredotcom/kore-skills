@@ -1,7 +1,7 @@
 {
   "name": "kore-agent-design",
-  "version": "0.9.0",
-  "description": "Design, build and review Kore.ai agents with traceable experience and performance evidence.",
+  "version": "0.10.0",
+  "description": "Design, build and review Kore.ai agents with traceable experience, performance and architecture findings.",
   "author": {
     "name": "Kore.ai"
   },
@@ -12,7 +12,7 @@
   "interface": {
     "displayName": "Artemis",
     "shortDescription": "Design, build and review Kore.ai agents.",
-    "longDescription": "Artemis Designer creates governed functional, experience and technical designs. Artemis Developer confirms a concise architecture and builds one use case at a time with native ABL and integration tools. Artemis Reviewer coordinates experience and performance specialists, diagnoses evidence-backed findings and independently verifies authorized repairs using available platform tools.",
+    "longDescription": "Artemis Designer creates governed functional, experience and technical designs. Artemis Developer confirms a concise architecture and builds one use case at a time with native ABL and integration tools. Artemis Reviewer coordinates experience, performance, and architecture and implementation specialists, diagnoses evidence-backed findings and independently verifies authorized repairs using available platform tools.",
     "developerName": "Kore.ai",
     "category": "Productivity",
     "capabilities": ["Interactive", "Write", "Review"],
@@ -20,7 +20,7 @@
     "defaultPrompt": [
       "Turn this discovery material into a modular Kore.ai agent design package.",
       "Build this agent design with Artemis Developer.",
-      "Review this built agent's experience and performance with Artemis Reviewer."
+      "Review this built agent's experience, performance and architecture with Artemis Reviewer."
     ]
   }
 }

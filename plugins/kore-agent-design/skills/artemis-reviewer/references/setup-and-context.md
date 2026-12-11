@@ -34,6 +34,7 @@ If a real design arrives later, reconcile it in a new context revision and retai
     evidence/
     reviews/experience/
     reviews/performance/
+    reviews/architecture/
     results/
 ```
 
