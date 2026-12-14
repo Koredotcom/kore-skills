@@ -4,6 +4,7 @@
 - Mode: Offline / Connected / Verification
 - Frozen context, design and source snapshot links:
 - Target, channel, language, voice mode and evidence availability:
+- Source scan, applicable check names, documentation and unverified deployment assumptions:
 - Authorized operations, test identity/profile references and permitted effects:
 - Effective response targets, definitions and source:
 - Optional supplied test plan, original case IDs and approved profile references:

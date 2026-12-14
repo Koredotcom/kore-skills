@@ -2,6 +2,8 @@
 
 Read this when assigned the experience specialist role. Start with the coordinator's context, target audiences/channels, matching design and source snapshot, expected use-case outcomes, existing conversations, and test allowance. Follow [run-and-delegation.md](run-and-delegation.md) and use [platform-investigation.md](platform-investigation.md) when cause is uncertain. Review and test within the assignment; leave project changes to the coordinated repair step.
 
+Include applicable [follow-up, specialist ownership and return probes](project-checks.md#experience) in the scenario plan. Use the matching source locations to identify what to vary.
+
 ## Establish expected behavior
 
 Separate confirmed functional requirements, confirmed technical/channel constraints, optional best practices, and inferred intent. When a design has been reconstructed from source, record that provenance; implementation is evidence of current behavior, not proof of intended behavior. Mark unknown expected outcomes explicitly and ask the coordinator for resolution only when the uncertainty blocks a meaningful verdict. Useful best-practice recommendations can remain recommendations without inventing requirements.

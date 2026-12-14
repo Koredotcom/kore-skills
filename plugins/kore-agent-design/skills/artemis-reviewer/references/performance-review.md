@@ -2,6 +2,8 @@
 
 Read this when assigned the performance specialist role. Use the coordinator's context, matching design and source snapshot, existing session evidence, effective targets, and remaining test allocation. Follow [run-and-delegation.md](run-and-delegation.md) for shared limits and [platform-investigation.md](platform-investigation.md) for uncertain causes. Return evidence and recommendations; do not change the project during review.
 
+Apply the [integration and environment checks](project-checks.md#performance-and-environment-comparisons) before comparing timings or attributing model overhead.
+
 ## Establish what can be measured
 
 Use explicit user or agreed design targets first. Otherwise use these review defaults, label them as defaults, and allow the user to override them:
