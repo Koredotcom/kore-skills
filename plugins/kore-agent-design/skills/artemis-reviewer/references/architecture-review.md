@@ -2,6 +2,8 @@
 
 Inspect the frozen project definition, functional and technical designs, and matching ABL, prompts, routes, tools and configuration. Work read-only. Trace the selected journeys from entry through state changes to integration outcomes, including correction, cancellation and failure branches. Use the common scenario allocation for static checks. Share a concrete probe with Experience or Performance when runtime evidence would change the conclusion.
 
+Review the [reasoning, input and prompt checks](project-checks.md#architecture--implementation). Trace routing and safeguard markers with Experience and confirm source assumptions for Performance.
+
 ## Check the platform contract
 
 Discover the Arch MCP documentation tool named `debug_docs` through the available client. Search by the construct or behavior under review using `query`, then retrieve and read the matching section using `topic`. For platform-dependent findings record the topic/section, retrieval date, whether the result came from connected Studio or embedded fallback documentation, applicable platform version if known, exact source location and how the documented behavior applies. Distinguish platform requirements from recommended patterns and project-specific design choices. Compare alternatives against the intended journey before proposing a change.

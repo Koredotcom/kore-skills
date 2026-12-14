@@ -6,6 +6,8 @@ One canonical results package belongs to each run. Preserve specialist notes and
 
 Record scenario coverage as `scenario_id | owner/category | origin | supplied IDs | requirement/check | expected | actual | status | snapshot | session/turn | evidence | finding IDs`. Status is Pass / Gap / Blocked / Not tested. A setup failure is Blocked; an executed behavioral failure is Gap. Omitted audio/rendering checks are Not tested. A passing refusal or workaround does not prove the entire business journey passed.
 
+Link the [project checks](project-checks.md) to scenario coverage by check name. Explain dismissed leads and distinguish static review from completed runtime probes. Report missing deployment or tokenizer evidence where it affects a conclusion.
+
 Every finding in `findings.json` has:
 
 - `id`, `title`, `primary_pillar` (experience / performance / architecture), `priority` (High / Medium / Low), `pillars` (experience, performance, architecture as applicable), affected requirement/check/scenario IDs, and concrete user impact.
